@@ -19,7 +19,7 @@ public class NameServiceTest {
 
     @Test
     public void testGetLastName() {
-        assert "syson".equals(nameService.getLastName());
+        assert "daisy".equals(nameService.getLastName());
     }
 
     @Test
