@@ -1,0 +1,43 @@
+name: deploy
+
+on:
+  push:
+#    tags:
+#      - v*
+    branches:
+      - master
+
+jobs:
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: get the code
+        uses: actions/checkout@v6
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+      - name: upload
+        uses: appleboy/scp-action@v1
+        with:
+          host: tbc
+          username: tbc
+          key: tbc
+          source: "./"
+          target: "/usr/cicd-demo/"
+      - name: run main
+        uses: appleboy/ssh-action@v1
+        with:
+          host: tbc
+          username: tbc
+          key: tbc
+          script: |
+            cd /usr/cicd-demo/
+            java -jar cicd-demo-1.0-SNAPSHOT.jar
