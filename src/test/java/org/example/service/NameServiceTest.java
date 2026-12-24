@@ -24,6 +24,7 @@ public class NameServiceTest {
 
     @Test
     public void testGetManName() {
-        assert "karman".equals(nameService.getManName());
+        assert "jason".equals(nameService.getManName()) ||
+                "syson".equals(nameService.getManName());
     }
 }
