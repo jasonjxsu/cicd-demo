@@ -12,4 +12,8 @@ public class NameService {
     public String getLastName() {
         return names.getLast();
     }
+
+    public String getManName() {
+        return names.getFirst();
+    }
 }
