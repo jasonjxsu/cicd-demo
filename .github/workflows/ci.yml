@@ -1,9 +1,14 @@
 name: CI
 
 on:
+  # 当 push 代码到 add-cicd 分支时执行这个 workflow
   push:
     branches:
       - add-cicd
+  # 当提交 pr 申请合并代码到 master 时执行这个 workflow
+  pull_request:
+    branches:
+      - master
 
 jobs:
   test:
