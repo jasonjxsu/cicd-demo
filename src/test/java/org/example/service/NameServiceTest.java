@@ -13,12 +13,12 @@ public class NameServiceTest {
     }
 
     @Test
-    public void testGetFirstName() {
+    public void testGetName() {
         assert "jason".equals(nameService.getName(0));
     }
 
-//    @Test
-//    public void testGetLastName() {
-//        assert "jason".equals(nameService.getName(4));
-//    }
+    @Test
+    public void testGetLastName() {
+        assert "jason".equals(nameService.getLastName());
+    }
 }

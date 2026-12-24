@@ -9,4 +9,7 @@ public class NameService {
         return names.get(index);
     }
 
+    public String getLastName() {
+        return names.getLast();
+    }
 }
