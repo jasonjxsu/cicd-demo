@@ -21,4 +21,9 @@ public class NameServiceTest {
     public void testGetLastName() {
         assert "syson".equals(nameService.getLastName());
     }
+
+    @Test
+    public void testGetManName() {
+        assert "karman".equals(nameService.getManName());
+    }
 }
